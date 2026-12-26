@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
 import { LEARNING } from "@/data/learning";
-import { ARCHITECTURE_RULES, CODE_LAYOUT } from "@/data/architecture";
+import { PRINCIPLES } from "@/data/architecture";
 import { SKILL_GROUPS } from "@/lib/evidence";
 import OutboxDemo from "@/components/home/OutboxDemo";
 import ProcessRoles from "@/components/home/ProcessRoles";
@@ -61,7 +61,7 @@ export default function Home() {
           <span className="status-dot" aria-hidden /> open to new roles
         </p>
         <p className="mt-2 text-[var(--muted-foreground)]">
-          software engineer · backend-focused, full-stack · typescript · c#/.net · lagos, remote
+          software architect · backend and distributed systems · typescript · c#/.net · lagos, remote
         </p>
         <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">
           {LINKS.map((l) => (
@@ -69,9 +69,9 @@ export default function Home() {
               {l.label} →
             </a>
           ))}
+          <a href="#architecture" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">architecture</a>
           <a href="#work" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">work</a>
           <a href="#side-projects" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">side projects</a>
-          <a href="#architecture" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">architecture</a>
           <a href="#skills" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">skills</a>
         </nav>
       </header>
@@ -80,9 +80,9 @@ export default function Home() {
         <Prompt cmd="cat about.md" />
         <div className="font-sans text-base leading-relaxed text-[var(--foreground)] space-y-4">
           <p>
-            I design and build backend systems and the web and mobile products that sit on
-            top of them. Most of my work has been in fintech and business platforms, where
-            the software has to be correct, reliable and easy to change.
+            I design backend systems and build them. I focus on the decisions that are hard
+            to change later: where the boundaries go, what happens when a part fails, and how
+            the system grows. Most of my work has been in fintech and business platforms.
           </p>
           <p className="text-[var(--muted-foreground)]">
             I like systems that keep working when things go wrong, and I back that with
@@ -92,7 +92,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="demo" className="reveal" style={{ "--i": 2 } as React.CSSProperties}>
+      <section id="architecture" className="reveal" style={{ "--i": 2 } as React.CSSProperties}>
+        <Prompt cmd="cat architecture.md" />
+        <ProcessRoles />
+        <ul className="principles">
+          {PRINCIPLES.map(({ title, detail }) => (
+            <li key={title}>
+              <span className="block font-medium text-[var(--foreground)]">{title}</span>
+              <span className="block text-xs text-[var(--muted-foreground)]">{detail}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="work" className="reveal" style={{ "--i": 3 } as React.CSSProperties}>
+        <Prompt cmd="ls work/" />
+        <div>
+          {work.map((p) => (
+            <Row key={p.id} p={p} />
+          ))}
+        </div>
+      </section>
+
+      <section id="demo" className="reveal" style={{ "--i": 4 } as React.CSSProperties}>
         <Prompt cmd="./outbox --simulate" />
         <OutboxDemo />
         <p className="mt-3 text-xs text-[var(--muted-foreground)]">
@@ -105,44 +127,12 @@ export default function Home() {
         </p>
       </section>
 
-      <section id="work" className="reveal" style={{ "--i": 3 } as React.CSSProperties}>
-        <Prompt cmd="ls work/" />
-        <div>
-          {work.map((p) => (
-            <Row key={p.id} p={p} />
-          ))}
-        </div>
-      </section>
-
-      <section id="side-projects" className="reveal" style={{ "--i": 4 } as React.CSSProperties}>
+      <section id="side-projects" className="reveal" style={{ "--i": 5 } as React.CSSProperties}>
         <Prompt cmd="ls side-projects/" />
         <div>
           {side.map((p) => (
             <Row key={p.id} p={p} />
           ))}
-        </div>
-      </section>
-
-      <section id="architecture" className="reveal" style={{ "--i": 5 } as React.CSSProperties}>
-        <Prompt cmd="cat architecture.md" />
-        <p className="mb-5 font-sans text-base leading-relaxed text-[var(--foreground)]">
-          How I structure a backend: one codebase that can run as the API, the worker or the
-          realtime server. I used it to bring several services into one on the{" "}
-          <Link href="/projects/school-operations-platform" className="text-[var(--accent)] hover:underline">
-            school operations platform
-          </Link>.
-        </p>
-        <ProcessRoles />
-        <div className="guide">
-          <pre tabIndex={0} aria-label="Folder layout">{CODE_LAYOUT}</pre>
-          <ol>
-            {ARCHITECTURE_RULES.map(({ rule, detail }) => (
-              <li key={rule}>
-                <span className="block font-medium text-[var(--foreground)]">{rule}</span>
-                <span className="block text-xs text-[var(--muted-foreground)]">{detail}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -170,7 +160,7 @@ export default function Home() {
       <footer id="contact" className="reveal" style={{ "--i": 8 } as React.CSSProperties}>
         <Prompt cmd="contact --open-to-work" />
         <p className="font-sans text-base text-[var(--foreground)]">
-          Open to backend and full-stack roles, remote or with relocation.{" "}
+          Open to software architecture and backend roles, remote or with relocation.{" "}
           <a href="mailto:moyosoreolaleye@gmail.com" className="text-[var(--accent)] hover:underline">
             moyosoreolaleye@gmail.com
           </a>

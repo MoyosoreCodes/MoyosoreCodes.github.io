@@ -309,9 +309,9 @@ export const PROJECTS: Project[] = [
     name: "ETL Systems",
     tagline: "Data processing pipelines across multiple substrates",
     description:
-      "A suite of ETL services: a TypeScript/Node.js pipeline with XML parsing, polling, and Google Cloud Storage; a C#/.NET legacy system handling FleetFarm retail data; and an orchestration wrapper unifying multiple sources with cron-based scheduling.",
+      "A suite of ETL services: a TypeScript/Node.js pipeline with XML parsing, polling, and Google Cloud Storage; a C#/.NET legacy system handling retail data; and an orchestration wrapper unifying multiple sources with cron-based scheduling.",
     longDescription:
-      "This was three separate pipelines that needed to co-exist under one orchestration layer. The primary pipeline, written in TypeScript, polls a vendor XML feed on a schedule, parses variable-schema documents, transforms records into a relational model, and loads them into PostgreSQL via Sequelize.\n\nThe legacy C#/.NET pipeline was already in production handling FleetFarm retail data. Rather than rewrite it, I wrapped it with a TypeScript orchestration service that manages job scheduling and health monitoring across both pipelines through a common interface.\n\nCredential management used Google Cloud Secret Manager — no secrets in environment variables or config files. The orchestration layer fetches credentials at runtime and injects them into each pipeline's context.",
+      "This was three separate pipelines that needed to co-exist under one orchestration layer. The primary pipeline, written in TypeScript, polls a vendor XML feed on a schedule, parses variable-schema documents, transforms records into a relational model, and loads them into PostgreSQL via Sequelize.\n\nThe legacy C#/.NET pipeline was already in production handling retail data. Rather than rewrite it, I wrapped it with a TypeScript orchestration service that manages job scheduling and health monitoring across both pipelines through a common interface.\n\nCredential management used Google Cloud Secret Manager — no secrets in environment variables or config files. The orchestration layer fetches credentials at runtime and injects them into each pipeline's context.",
     status: "professional",
     employer: "Punch (contract)",
     stack: ["TypeScript", "Node.js", "C#/.NET", "PostgreSQL", "Sequelize", "Google Cloud Storage", "Google Cloud Secret Manager", "node-cron"],
@@ -322,7 +322,7 @@ export const PROJECTS: Project[] = [
       "Unified scheduling interface across heterogeneous pipeline runtimes",
     ],
     decisions: [
-      "Wrap the C# pipeline rather than rewrite — no regressions on the existing FleetFarm flow",
+      "Wrap the C# pipeline rather than rewrite — no regressions on the existing retail flow",
       "node-cron for scheduling over a managed queue — pipelines are long-running jobs not task-queue candidates",
       "Sequelize over raw SQL for the load step — ORM migrations keep schema changes auditable",
     ],
@@ -332,7 +332,7 @@ export const PROJECTS: Project[] = [
   TSPipeline-->|poll|VendorXML[Vendor XML Feed]
   VendorXML-->|parse + transform|TSPipeline
   TSPipeline-->|load|PostgreSQL[(PostgreSQL)]
-  CSPipeline-->|FleetFarm data|PostgreSQL
+  CSPipeline-->|retail data|PostgreSQL
   Scheduler-->|fetch secrets|GCSecretManager[GCP Secret Manager]
   TSPipeline-->|store files|GCS[Google Cloud Storage]`,
     year: "2022–2023",

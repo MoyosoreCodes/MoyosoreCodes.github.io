@@ -34,37 +34,21 @@ export const DEPLOYMENT_SHAPES: DeploymentShape[] = [
   },
 ];
 
-export const CODE_LAYOUT = `src/
-  main.ts          starts the chosen roles
-  core/            http, data, events
-  modules/
-    <feature>/
-      index.ts     the public API
-      endpoints/   one file per route
-      services/    one use case per file
-      entities/    tables and mapping
-      errors.ts
-      events.ts    published and consumed`;
-
-export const ARCHITECTURE_RULES: { rule: string; detail: string }[] = [
+export const PRINCIPLES: { title: string; detail: string }[] = [
   {
-    rule: "Start with one service",
-    detail: "Clear module boundaries come first, so a part can be split out later if it needs to be.",
+    title: "Start simple, split later",
+    detail: "Begin with one well-organised service. Separate a part only when it has a reason to stand alone.",
   },
   {
-    rule: "Modules meet at the front door",
-    detail: "A module imports another module's public index, never its internals. Core never imports a module.",
+    title: "Keep boundaries strict",
+    detail: "Each part owns its data and rules, and the rest of the system uses it through a small interface.",
   },
   {
-    rule: "Adding a file registers it",
-    detail: "Endpoints are found at startup, so there is no route table to edit.",
+    title: "Plan for failure",
+    detail: "Assume every dependency will go down. Work already accepted is kept, retried and never doubled.",
   },
   {
-    rule: "Requests write, workers deliver",
-    detail: "The API saves the change and its event in one transaction. A worker sends the mail or push.",
-  },
-  {
-    rule: "One log line per request",
-    detail: "It carries the route, the timing of each step and the error, all under one request ID.",
+    title: "Make it visible",
+    detail: "Any request can be traced from start to finish, so problems are found from evidence.",
   },
 ];

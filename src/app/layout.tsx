@@ -18,12 +18,14 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://moyosorecodes.github.io"),
   title: {
-    default: "Moyosore Festus-Olaleye, Software Engineer",
+    default: "Moyosore Festus-Olaleye, Software Architect",
     template: "%s | Moyosore Festus-Olaleye",
   },
   description:
-    "Backend and full-stack software engineer working in TypeScript, Node.js, NestJS and C#/.NET. Payments, ledgers, event-driven systems, React and React Native.",
+    "Software architect designing and building backend systems in TypeScript and C#/.NET. Payments, ledgers and event-driven platforms.",
   keywords: [
+    "software architect",
+    "solutions architect",
     "full-stack engineer",
     "React developer",
     "Next.js",
@@ -38,16 +40,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://moyosorecodes.github.io",
-    siteName: "Moyosore Festus-Olaleye, Software Engineer",
-    title: "Moyosore Festus-Olaleye, Software Engineer",
+    siteName: "Moyosore Festus-Olaleye, Software Architect",
+    title: "Moyosore Festus-Olaleye, Software Architect",
     description:
-      "Backend and full-stack software engineer working in TypeScript and C#.",
+      "Software architect designing and building backend systems in TypeScript and C#.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moyosore Festus-Olaleye, Software Engineer",
+    title: "Moyosore Festus-Olaleye, Software Architect",
     description:
-      "Backend and full-stack software engineer working in TypeScript and C#.",
+      "Software architect designing and building backend systems in TypeScript and C#.",
   },
   alternates: {
     canonical: "https://moyosorecodes.github.io",

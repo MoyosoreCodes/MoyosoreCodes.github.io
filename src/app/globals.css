@@ -462,26 +462,14 @@ a.log-row:focus-visible .glyph { stroke: var(--foreground); }
   color: var(--muted-foreground);
 }
 .role[data-on] { border-color: var(--accent); color: var(--foreground); }
-.guide {
+.principles {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
   margin-top: 1.5rem;
 }
-.guide pre {
-  align-self: start;
-  overflow-x: auto;
-  border: 1px solid var(--border-solid);
-  border-radius: var(--radius);
-  background: var(--bg-surface);
-  padding: 1rem;
-  font-family: inherit;
-  font-size: 0.75rem;
-  line-height: 1.8;
-}
-.guide ol { display: grid; gap: 0.9rem; }
 @media (max-width: 640px) {
-  .guide { grid-template-columns: minmax(0, 1fr); }
+  .principles { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ── Skill explorer ── */

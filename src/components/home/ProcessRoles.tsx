@@ -11,8 +11,8 @@ export default function ProcessRoles() {
     <div className="demo">
       <div className="roles-head">
         <p>
-          <span className="node-title">one codebase, one image</span>
-          <span className="node-sub">PROCESS_ROLES decides what each process starts</span>
+          <span className="node-title">one codebase, many roles</span>
+          <span className="node-sub">the same build, deployed to fit the load</span>
         </p>
         <div className="flex gap-2" role="group" aria-label="Deployment shape">
           {DEPLOYMENT_SHAPES.map((s) => (
@@ -33,7 +33,7 @@ export default function ProcessRoles() {
         {shape.processes.map((roles, i) => (
           <li key={roles.join()} className="node" style={{ "--i": i } as React.CSSProperties}>
             <span className="node-sub">process {i + 1}</span>
-            <span className="roles-env">{roles.join(",")}</span>
+            <span className="roles-env">{roles.join(" + ")}</span>
             <ul>
               {ROLES.map(({ role, does }) => {
                 const on = roles.includes(role);
