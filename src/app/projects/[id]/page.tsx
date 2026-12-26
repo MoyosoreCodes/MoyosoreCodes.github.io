@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
 import Container from "@/components/layout/Container";
 import StatusBadge from "@/components/ui/StatusBadge";
+import ProjectGlyph from "@/components/ui/ProjectGlyph";
 import TechBadge from "@/components/ui/TechBadge";
 import MermaidDiagram from "@/components/ui/MermaidDiagram";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
@@ -50,6 +51,7 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
             <StatusBadge status={status} />
             <span className="meta-label">{employer ? `${employer} · ` : ""}{year}</span>
           </div>
+          <ProjectGlyph id={project.id} className="glyph-lg mb-5" />
           <h1 className="font-sans text-3xl sm:text-4xl font-medium tracking-tight text-[var(--foreground)] mb-3">
             {name}
           </h1>

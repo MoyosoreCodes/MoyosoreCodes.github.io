@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
-import { SKILL_CATEGORIES } from "@/data/skills";
 import { LEARNING } from "@/data/learning";
+import { PRINCIPLES } from "@/data/architecture";
+import { SKILL_GROUPS } from "@/lib/evidence";
+import OutboxDemo from "@/components/home/OutboxDemo";
+import ProcessRoles from "@/components/home/ProcessRoles";
+import SkillExplorer from "@/components/home/SkillExplorer";
+import ProjectGlyph from "@/components/ui/ProjectGlyph";
 import type { Project } from "@/types";
 
 const work = PROJECTS.filter((p) => p.status === "professional");
@@ -24,7 +29,10 @@ function Prompt({ cmd }: { cmd: string }) {
 function Row({ p }: { p: Project }) {
   return (
     <Link href={`/projects/${p.id}`} className="log-row group">
-      <span className="text-xs text-[var(--muted-foreground)]">{p.year}</span>
+      <span className="row-aside text-xs text-[var(--muted-foreground)]">
+        {p.year}
+        <ProjectGlyph id={p.id} />
+      </span>
       <span>
         <span className="text-[var(--foreground)] font-medium">{p.name}</span>
         <span className="text-[var(--muted-foreground)]">: {p.tagline}</span>
@@ -53,7 +61,7 @@ export default function Home() {
           <span className="status-dot" aria-hidden /> open to new roles
         </p>
         <p className="mt-2 text-[var(--muted-foreground)]">
-          software engineer · backend-focused, full-stack · typescript · c#/.net · lagos, remote
+          software engineer · backend and distributed systems · typescript · c#/.net · lagos, remote
         </p>
         <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">
           {LINKS.map((l) => (
@@ -61,6 +69,7 @@ export default function Home() {
               {l.label} →
             </a>
           ))}
+          <a href="#architecture" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">architecture</a>
           <a href="#work" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">work</a>
           <a href="#side-projects" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">side projects</a>
           <a href="#skills" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">skills</a>
@@ -71,9 +80,9 @@ export default function Home() {
         <Prompt cmd="cat about.md" />
         <div className="font-sans text-base leading-relaxed text-[var(--foreground)] space-y-4">
           <p>
-            I design and build backend systems and the web and mobile products that sit on
-            top of them. Most of my work has been in fintech and business platforms, where
-            the software has to be correct, reliable and easy to change.
+            I design backend systems and build them. I focus on the decisions that are hard
+            to change later: where the boundaries go, what happens when a part fails, and how
+            the system grows. Most of my work has been in fintech and business platforms.
           </p>
           <p className="text-[var(--muted-foreground)]">
             I like systems that keep working when things go wrong, and I back that with
@@ -83,7 +92,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="reveal" style={{ "--i": 2 } as React.CSSProperties}>
+      <section id="architecture" className="reveal" style={{ "--i": 2 } as React.CSSProperties}>
+        <Prompt cmd="cat architecture.md" />
+        <ProcessRoles />
+        <ul className="principles">
+          {PRINCIPLES.map(({ title, detail }) => (
+            <li key={title}>
+              <span className="block font-medium text-[var(--foreground)]">{title}</span>
+              <span className="block text-xs text-[var(--muted-foreground)]">{detail}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="work" className="reveal" style={{ "--i": 3 } as React.CSSProperties}>
         <Prompt cmd="ls work/" />
         <div>
           {work.map((p) => (
@@ -92,7 +114,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="side-projects" className="reveal" style={{ "--i": 3 } as React.CSSProperties}>
+      <section id="demo" className="reveal" style={{ "--i": 4 } as React.CSSProperties}>
+        <Prompt cmd="./outbox --simulate" />
+        <OutboxDemo />
+        <p className="mt-3 text-xs text-[var(--muted-foreground)]">
+          A simulation of the transactional outbox I built into the{" "}
+          <Link href="/projects/wallet-ledger" className="text-[var(--accent)] hover:underline">wallet ledger</Link>{" "}
+          and the{" "}
+          <Link href="/projects/dotnet-service-template" className="text-[var(--accent)] hover:underline">
+            .NET service template
+          </Link>.
+        </p>
+      </section>
+
+      <section id="side-projects" className="reveal" style={{ "--i": 5 } as React.CSSProperties}>
         <Prompt cmd="ls side-projects/" />
         <div>
           {side.map((p) => (
@@ -101,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="learning" className="reveal" style={{ "--i": 4 } as React.CSSProperties}>
+      <section id="learning" className="reveal" style={{ "--i": 6 } as React.CSSProperties}>
         <Prompt cmd="cat learning.md" />
         <div>
           {LEARNING.map((l) => (
@@ -117,27 +152,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className="reveal" style={{ "--i": 5 } as React.CSSProperties}>
+      <section id="skills" className="reveal" style={{ "--i": 7 } as React.CSSProperties}>
         <Prompt cmd="cat skills.json" />
-        <div>
-          {SKILL_CATEGORIES.map((c) => (
-            <div key={c.label} className="log-row">
-              <span className="text-xs text-[var(--muted-foreground)]">{c.label.toLowerCase()}</span>
-              <span>
-                {c.skills.map((s) => (
-                  <span key={s} className="chip">{s}</span>
-                ))}
-              </span>
-              <span />
-            </div>
-          ))}
-        </div>
+        <SkillExplorer groups={SKILL_GROUPS} initial="PostgreSQL" />
       </section>
 
-      <footer id="contact" className="reveal" style={{ "--i": 6 } as React.CSSProperties}>
+      <footer id="contact" className="reveal" style={{ "--i": 8 } as React.CSSProperties}>
         <Prompt cmd="contact --open-to-work" />
         <p className="font-sans text-base text-[var(--foreground)]">
-          Open to backend and full-stack roles, remote or with relocation.{" "}
+          Open to software architecture and backend roles, remote or with relocation.{" "}
           <a href="mailto:moyosoreolaleye@gmail.com" className="text-[var(--accent)] hover:underline">
             moyosoreolaleye@gmail.com
           </a>

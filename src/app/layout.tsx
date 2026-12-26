@@ -22,8 +22,10 @@ export const metadata: Metadata = {
     template: "%s | Moyosore Festus-Olaleye",
   },
   description:
-    "Backend and full-stack software engineer working in TypeScript, Node.js, NestJS and C#/.NET. Payments, ledgers, event-driven systems, React and React Native.",
+    "Software engineer designing and building backend systems in TypeScript and C#/.NET. Payments, ledgers and event-driven platforms.",
   keywords: [
+    "software engineer",
+    "solutions architect",
     "full-stack engineer",
     "React developer",
     "Next.js",
@@ -41,13 +43,13 @@ export const metadata: Metadata = {
     siteName: "Moyosore Festus-Olaleye, Software Engineer",
     title: "Moyosore Festus-Olaleye, Software Engineer",
     description:
-      "Backend and full-stack software engineer working in TypeScript and C#.",
+      "Software engineer designing and building backend systems in TypeScript and C#.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Moyosore Festus-Olaleye, Software Engineer",
     description:
-      "Backend and full-stack software engineer working in TypeScript and C#.",
+      "Software engineer designing and building backend systems in TypeScript and C#.",
   },
   alternates: {
     canonical: "https://moyosorecodes.github.io",
