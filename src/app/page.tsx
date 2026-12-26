@@ -61,7 +61,7 @@ export default function Home() {
           <span className="status-dot" aria-hidden /> open to new roles
         </p>
         <p className="mt-2 text-[var(--muted-foreground)]">
-          software architect · backend and distributed systems · typescript · c#/.net · lagos, remote
+          software engineer · backend and distributed systems · typescript · c#/.net · lagos, remote
         </p>
         <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">
           {LINKS.map((l) => (
